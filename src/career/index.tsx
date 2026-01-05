@@ -150,6 +150,8 @@ export default function CareerPage() {
   };
 
   return (
+
+    
     <section className="min-h-screen bg-gradient-to-b from-[#0E1018] to-[#1a1d2e] pt-28 pb-24 overflow-hidden">
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden">

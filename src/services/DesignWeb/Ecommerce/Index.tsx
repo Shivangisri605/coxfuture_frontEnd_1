@@ -28,8 +28,16 @@ const EcommerceWebsite = () => {
 
   return (
     <>
+    <div className="relative w-full min-h-screen">
+      <div className="fixed inset-0 -z-10 bg-cover bg-center"
+      style={{
+        backgroundImage: 'url("/image/e- combg.jpg")'
+      }}>
+      </div>
+      <div className="fixed inset-0 -z-10 bg-black/70" />
+
       {/* ================= HERO ================= */}
-      <section className="relative min-h-screen flex items-center bg-[#0B0E14] overflow-hidden">
+      <section className="relative min-h-screen flex items-center  bg-transparent overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute top-16 left-10 w-72 h-72 bg-crypto-purple/20 rounded-full blur-3xl animate-pulse" />
           <div className="absolute bottom-10 right-10 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
@@ -81,25 +89,21 @@ const EcommerceWebsite = () => {
 
             {/* RIGHT IMAGE */}
             <div className="relative">
-              <div className="rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+              <div>
                 <img
-                  src="https://images.unsplash.com/photo-1515165562835-c4c1b572a9d8?auto=format&fit=crop&w=1000"
+                  src="/image/e-commerce.png"
                   alt="Ecommerce Website"
                   className="w-full h-full object-cover"
                 />
               </div>
 
-              <div className="absolute -bottom-6 -left-6 bg-black/70 rounded-xl p-4">
-                <p className="text-xs text-gray-400">Avg Conversion Boost</p>
-                <p className="text-2xl font-bold text-green-500">+42%</p>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* ================= TRUST STRIP ================= */}
-      <section className="py-10 bg-[#11141B] border-y border-white/10">
+      <section className="py-10 bg-transparent border-y border-white/10">
         <div className="container mx-auto px-4 grid grid-cols-2 md:grid-cols-5 gap-6 text-center text-sm text-gray-400">
           <div>Shopify</div>
           <div>WooCommerce</div>
@@ -110,7 +114,7 @@ const EcommerceWebsite = () => {
       </section>
 
       {/* ================= FEATURES ================= */}
-      <section className="py-24 bg-[#0F1218]">
+      <section className="py-24 bg-transparent">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-14 text-gradient">
             Everything Your Online Store Needs to Grow
@@ -163,8 +167,13 @@ const EcommerceWebsite = () => {
       </section>
 
       {/* ================= MOBILE FIRST ================= */}
-      <section className="py-24 bg-black">
+      <section className="py-24 bg-transparent">
         <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-14 items-center">
+          <img
+            src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=900"
+            alt="Mobile Ecommerce"
+            className="rounded-2xl shadow-2xl"
+          />
           <div>
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               Mobile-First E-commerce Experience
@@ -197,16 +206,12 @@ const EcommerceWebsite = () => {
             </Button>
           </div>
 
-          <img
-            src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?auto=format&fit=crop&w=900"
-            alt="Mobile Ecommerce"
-            className="rounded-2xl shadow-2xl"
-          />
+          
         </div>
       </section>
 
       {/* ================= WHY COXFUTURE ================= */}
-      <section className="py-24 bg-[#0F1218]">
+      <section className="py-24 bg-transparent">
         <div className="container mx-auto px-4 max-w-5xl">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-14">
             Why Choose CoxFuture for E-commerce?
@@ -260,6 +265,8 @@ const EcommerceWebsite = () => {
           />
         )}
       </AnimatePresence>
+
+    </div>   
     </>
   );
 };

@@ -23,8 +23,17 @@ const IOSAppDevelopment = () => {
 
   return (
     <>
+    <div className="relative w-full min-h-screen">
+      <div className="fixed inset-0 -z-10 bg-current bg-cover" 
+      style={{ 
+        backgroundImage: 'url("/image/ios-bg.jpg")'
+      }}>
+        <div className="fixed inset-0 -z-10 bg-black/70">
+      </div>
+      </div>
+
       {/* ================= HERO ================= */}
-      <section className="relative min-h-screen bg-gradient-to-br from-black via-[#0F172A] to-black flex items-center overflow-hidden">
+      <section className="relative min-h-screen bg-transparent flex items-center overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute top-24 left-16 w-96 h-96 bg-white/10 blur-3xl rounded-full animate-pulse" />
           <div className="absolute bottom-20 right-10 w-96 h-96 bg-gray-400/10 blur-3xl rounded-full animate-pulse delay-1000" />
@@ -83,17 +92,24 @@ const IOSAppDevelopment = () => {
             transition={{ duration: 0.7, delay: 0.2 }}
           >
             <img
-              src="/images/ios/hero.jpg"
+              src="/image/ios-app.png"
               alt="iOS App Development"
-              className="rounded-3xl shadow-2xl border border-white/10 w-full h-[460px] object-cover"
+              // className="rounded-3xl shadow-2xl border border-white/10 w-full h-[460px] object-cover"
             />
           </motion.div>
         </div>
       </section>
 
       {/* ================= ABOUT ================= */}
-      <section className="py-24 bg-[#0B0D12]">
+      <section className="py-24 bg-transparent">
         <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-14 items-center">
+          <div className="h-[400px] overflow-hidden rounded-2xl">
+            <img
+            src="/image/ios-2.png"
+            alt="Why iOS Apps"
+            className="rounded-2xl shadow-2xl w-full"
+          />
+          </div>
           <div>
             <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
               Why Choose iOS App Development?
@@ -125,16 +141,11 @@ const IOSAppDevelopment = () => {
             </div>
           </div>
 
-          <img
-            src="/images/ios/about.jpg"
-            alt="Why iOS Apps"
-            className="rounded-2xl shadow-2xl w-full"
-          />
         </div>
       </section>
 
       {/* ================= FEATURES ================= */}
-      <section className="py-24 bg-black">
+      <section className="py-24 bg-transparent">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 text-white">
             iOS App Capabilities We Deliver
@@ -163,13 +174,8 @@ const IOSAppDevelopment = () => {
       </section>
 
       {/* ================= PROCESS ================= */}
-      <section className="py-24 bg-[#0B0D12]">
+      <section className="py-24 bg-transparent">
         <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-14 items-center">
-          <img
-            src="/images/ios/process.jpg"
-            alt="iOS App Development Process"
-            className="rounded-2xl shadow-2xl w-full"
-          />
 
           <div>
             <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
@@ -194,11 +200,18 @@ const IOSAppDevelopment = () => {
               </div>
             ))}
           </div>
+          <div className="h-[400px] overflow-hidden w-full">
+            <img
+            src="/image/ios-3.jpg"
+            alt="iOS App Development Process"
+            className="rounded-2xl shadow-2xl w-full"
+          />
+          </div>
         </div>
       </section>
 
       {/* ================= CTA ================= */}
-      <section className="py-24 bg-gradient-to-br from-black to-[#111827] text-center">
+      <section className="py-24 bg-transparent text-center">
         <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
           Ready to Launch Your iOS App?
         </h2>
@@ -225,6 +238,9 @@ const IOSAppDevelopment = () => {
           />
         )}
       </AnimatePresence>
+
+    </div>
+      
     </>
   );
 };

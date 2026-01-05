@@ -27,6 +27,17 @@ const WebsiteDevelopment = () => {
 
   return (
     <>
+
+    <div className="relative w-full min-h-screen">
+
+      <div className="fixed inset-0 -z-10 bg-cover bg-center" 
+      style={{ 
+        backgroundImage: 'url("/image/pexels-nemuel-6424589.jpg")'
+      }}>
+      </div>
+      <div className="fixed inset-0 -z-10 bg-black/70" />
+
+
       {/* ================= HERO ================= */}
       <section className="relative min-h-screen flex items-center bg-gradient-hero hero-glow overflow-hidden">
         <div className="absolute inset-0 -z-10">
@@ -81,9 +92,9 @@ const WebsiteDevelopment = () => {
 
             {/* RIGHT IMAGE */}
             <div className="relative">
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 shadow-2xl">
+              <div>
                 <img
-                  src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900"
+                  src="/image/web.png"
                   alt="Website Development"
                   className="rounded-xl"
                 />
@@ -104,7 +115,7 @@ const WebsiteDevelopment = () => {
       </section>
 
       {/* ================= SERVICES ================= */}
-      <section className="py-24 bg-[#12141C]">
+      <section className="py-24 bg-transparent">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-14 text-gradient">
             Our Website Development Services
@@ -157,7 +168,7 @@ const WebsiteDevelopment = () => {
       </section>
 
       {/* ================= PROCESS ================= */}
-      <section className="py-24 bg-black">
+      <section className="py-24 bg-transparent">
         <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-14 items-center">
           <img
             src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900"
@@ -200,7 +211,7 @@ const WebsiteDevelopment = () => {
       </section>
 
       {/* ================= WHY COXFUTURE ================= */}
-      <section className="py-24 bg-[#12141C]">
+      <section className="py-24 bg-transparent">
         <div className="container mx-auto px-4 max-w-5xl">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-14">
             Why Choose CoxFuture for Website Development?
@@ -254,6 +265,7 @@ const WebsiteDevelopment = () => {
           />
         )}
       </AnimatePresence>
+    </div>    
     </>
   );
 };

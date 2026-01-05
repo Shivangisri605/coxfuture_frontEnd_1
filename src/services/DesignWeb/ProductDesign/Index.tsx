@@ -5,18 +5,77 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle,
-  Package,
-  PenTool,
   Layers,
+  Figma,
+  Smartphone,
+  PenTool,
   Users,
   BarChart3,
-  Rocket
+  Sparkles,
+  Target,
+  Zap,
+  Globe,
+  Palette,
+  Package,
+  Rocket,
+  Eye,
+  Code,
+  Heart,
+  Briefcase,
+  Cpu,
+  TrendingUp,
+  Shield
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import EnquiryModal from "@/components/EnquiryModal";
 import { AnimatePresence } from "framer-motion";
 
-const ProductDesign = () => {
+/* ================= ENHANCED DIVIDER ================= */
+const Divider = () => {
+  return (
+    <div className="relative flex justify-center">
+      <div className="h-px w-full max-w-4xl bg-gradient-to-r from-transparent via-crypto-purple/30 to-transparent"></div>
+      <div className="absolute -top-3 px-4">
+        <Sparkles className="h-6 w-6 text-crypto-purple" />
+      </div>
+    </div>
+  );
+};
+
+/* ================= SERVICE CARD ================= */
+const ServiceCard = ({ icon: Icon, title, description, delay }) => {
+  return (
+    <div
+      className="group bg-gradient-to-b from-white/5 to-transparent backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:border-crypto-purple/50 hover:shadow-2xl hover:shadow-crypto-purple/20 transition-all duration-300 hover:-translate-y-2 cursor-pointer"
+      style={{ animationDelay: `${delay}ms` }}
+    >
+      <div className="inline-flex p-4 rounded-xl bg-gradient-to-br from-crypto-purple/20 to-crypto-purple/5 mb-6 group-hover:from-crypto-purple/30 group-hover:to-crypto-purple/10">
+        <Icon className="h-8 w-8 text-crypto-purple" />
+      </div>
+      <h3 className="text-xl font-semibold text-white mb-3">{title}</h3>
+      <p className="text-gray-400 text-sm leading-relaxed">{description}</p>
+    </div>
+  );
+};
+
+/* ================= ENHANCED ICON BOX ================= */
+const IconBox = ({ icon: Icon, title, description }) => {
+  return (
+    <div className="flex gap-4">
+      <div className="flex-shrink-0">
+        <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-crypto-purple/20 to-blue-500/10 flex items-center justify-center">
+          <Icon className="h-6 w-6 text-crypto-purple" />
+        </div>
+      </div>
+      <div>
+        <h4 className="text-white font-semibold mb-1">{title}</h4>
+        <p className="text-gray-400 text-sm">{description}</p>
+      </div>
+    </div>
+  );
+};
+
+const UiUx = () => {
   const [openEnquiry, setOpenEnquiry] = useState(false);
   const [selectedService, setSelectedService] = useState("");
 
@@ -25,225 +84,511 @@ const ProductDesign = () => {
     setOpenEnquiry(true);
   };
 
+  const uiuxServices = [
+    {
+      icon: PenTool,
+      title: "UI Design & Branding",
+      description: "Pixel-perfect interfaces that align with your brand identity and business goals."
+    },
+    {
+      icon: Users,
+      title: "User Experience Strategy",
+      description: "Research-driven UX planning to create intuitive user journeys and flows."
+    },
+    {
+      icon: Smartphone,
+      title: "Mobile & Web UI/UX",
+      description: "Responsive designs that work seamlessly across all devices and platforms."
+    },
+    {
+      icon: Layers,
+      title: "Wireframes & Prototypes",
+      description: "Interactive prototypes to test and validate design concepts before development."
+    },
+    {
+      icon: Figma,
+      title: "Design Systems",
+      description: "Scalable design systems that ensure consistency and speed up development."
+    },
+    {
+      icon: BarChart3,
+      title: "UX Optimization",
+      description: "Data-driven improvements to enhance conversion rates and user satisfaction."
+    }
+  ];
+
+  const productDesignServices = [
+    {
+      icon: Package,
+      title: "Product Discovery",
+      description: "Market research, competitor analysis and idea validation to build the right product."
+    },
+    {
+      icon: Users,
+      title: "User Research & Testing",
+      description: "Understanding real user problems through interviews, surveys, and usability testing."
+    },
+    {
+      icon: Layers,
+      title: "Wireframing & Prototyping",
+      description: "Low & high-fidelity prototypes to validate ideas quickly and reduce development risks."
+    },
+    {
+      icon: PenTool,
+      title: "Visual Product Design",
+      description: "Modern, brand-driven UI aligned with business goals and user expectations."
+    },
+    {
+      icon: BarChart3,
+      title: "Product Strategy",
+      description: "Defining MVP scope, roadmap, and growth-focused design decisions."
+    },
+    {
+      icon: Rocket,
+      title: "Launch & Scale Support",
+      description: "Design systems and iterations for long-term scalability and user adoption."
+    }
+  ];
+
+  const benefits = [
+    {
+      icon: Target,
+      title: "User-Centric Approach",
+      description: "Every design decision is backed by user research and behavior analysis."
+    },
+    {
+      icon: Zap,
+      title: "Fast Delivery",
+      description: "Agile workflow ensures rapid iteration and timely project delivery."
+    },
+    {
+      icon: Globe,
+      title: "Cross-Platform Excellence",
+      description: "Designs that work flawlessly on web, mobile, tablet, and desktop."
+    },
+    {
+      icon: Palette,
+      title: "Visual Excellence",
+      description: "Aesthetically pleasing interfaces that create memorable experiences."
+    }
+  ];
+
+  const productBenefits = [
+    {
+      icon: Cpu,
+      title: "Product-First Mindset",
+      description: "We think beyond visuals to solve real business problems with design."
+    },
+    {
+      icon: TrendingUp,
+      title: "Market-Driven Design",
+      description: "Designs validated through market research and competitor analysis."
+    },
+    {
+      icon: Briefcase,
+      title: "Business Alignment",
+      description: "Every design decision supports your business goals and ROI."
+    },
+    {
+      icon: Shield,
+      title: "Future-Proof Solutions",
+      description: "Scalable designs that grow with your business and user base."
+    }
+  ];
+
+  const whyChooseUs = [
+    "User-centric & research-backed approach",
+    "Agile & transparent workflow",
+    "High-performance & accessible UI",
+    "Startup & enterprise friendly",
+    "Affordable pricing with premium quality",
+    "Dedicated UI/UX & Product Design experts",
+    "End-to-end product development support",
+    "Post-launch optimization & maintenance"
+  ];
+
   return (
     <>
-      {/* ================= HERO ================= */}
-      <section className="relative min-h-screen flex items-center bg-gradient-hero hero-glow overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-20 left-10 w-80 h-80 bg-crypto-purple/20 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
+      {/* ================= FIXED BACKGROUND WITH PARALLAX ================= */}
+      <div className="relative min-h-screen overflow-hidden">
+        {/* MAIN BACKGROUND */}
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-fixed"
+          style={{
+            backgroundImage: "url('/image/web-design-concepts-with-blurred-background.jpg')",
+            backgroundSize: "cover",
+            backgroundPosition: "center"
+          }}
+        >
+          {/* GRADIENT OVERLAY */}
+          <div className="absolute inset-0 bg-gradient-to-br from-black via-black/30 to-purple-950/30"></div>
+
+          {/* ANIMATED GRADIENTS */}
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-crypto-purple/10 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"></div>
         </div>
 
-        <div className="container mx-auto px-4 py-24 mt-16">
-          <div className="grid lg:grid-cols-2 gap-14 items-center">
-            {/* LEFT */}
-            <div>
-              <span className="inline-block mb-4 px-4 py-1 text-xs rounded-full bg-white/5 border border-white/10 text-crypto-purple">
-                Product Design Services
-              </span>
+        {/* ================= PAGE CONTENT ================= */}
+        <div className="relative z-10">
 
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-                From Idea to <span className="text-gradient">Market-Ready Product</span>
-              </h1>
+          {/* ================= ENHANCED HERO SECTION ================= */}
+          <section className="min-h-screen flex items-center pt-16">
+            <div className="container mx-auto px-4 py-12 md:py-24 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
-              <p className="text-lg text-gray-300 max-w-xl mb-6">
-                At <strong>CoxFuture</strong>, we transform ideas into scalable,
-                user-focused digital products. Our product design services
-                help startups and enterprises build solutions users love.
-              </p>
-
-              <p className="text-gray-400 max-w-xl mb-8">
-                We blend business strategy, UX research, and visual design
-                to create products that are not only beautiful but also
-                usable, feasible, and market-ready.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button
-                  size="lg"
-                  onClick={() => openModal("Product Design Enquiry")}
-                  className="bg-crypto-purple px-8 py-6 group"
-                >
-                  Get Product Design Consultation
-                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition" />
-                </Button>
-
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="border-gray-700 text-white py-6 group"
-                >
-                  View Case Studies
-                  <ArrowUpRight className="ml-2 h-5 w-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition" />
-                </Button>
-              </div>
-            </div>
-
-            {/* RIGHT IMAGE */}
-            <div className="relative">
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 shadow-2xl">
-                <img
-                  src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=900"
-                  alt="Product Design Process"
-                  className="rounded-xl"
-                />
-
-                {/* <div className="absolute -top-6 -left-6 bg-black/60 rounded-xl p-4">
-                  <p className="text-xs text-gray-400">Products Designed</p>
-                  <p className="text-2xl font-bold text-white">80+</p>
+              {/* LEFT CONTENT */}
+              <div className="order-2 lg:order-1">
+                <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-gradient-to-r from-crypto-purple/20 to-blue-500/10 border border-crypto-purple/30">
+                  <Sparkles className="h-4 w-4 text-crypto-purple" />
+                  <span className="text-sm font-medium text-crypto-purple">
+                    UI/UX & Product Design Services
+                  </span>
                 </div>
 
-                <div className="absolute -bottom-6 -right-6 bg-black/60 rounded-xl p-4">
-                  <p className="text-xs text-gray-400">Market Success Rate</p>
-                  <p className="text-2xl font-bold text-green-500">95%</p>
-                </div> */}
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white leading-tight">
+                  Designs That{" "}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-crypto-purple via-purple-400 to-blue-400">
+                    Convert & Connect
+                  </span>
+                </h1>
+
+                <div className="space-y-4 mb-8 max-w-xl">
+                  <p className="text-lg text-gray-300">
+                    At <strong className="text-white">CoxFuture</strong>, we transform complex problems into
+                    intuitive, beautiful, and functional digital experiences.
+                  </p>
+                  <p className="text-gray-400">
+                    From initial concept to market-ready product, we craft interfaces that users love
+                    and businesses trust—driving engagement, growth, and product success.
+                  </p>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <Button
+                    size="lg"
+                    onClick={() => openModal("UI/UX & Product Design Consultation")}
+                    className="bg-gradient-to-r from-crypto-purple to-blue-600 hover:from-crypto-purple/90 hover:to-blue-600/90 px-8 py-6 rounded-xl shadow-lg shadow-crypto-purple/25"
+                  >
+                    Get Free Design Audit
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="border-white/30 bg-transparent hover:bg-white/5 px-8 py-6 rounded-xl"
+                    onClick={() => {
+                      const element = document.getElementById('uiux-services');
+                      element?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                  >
+                    View Our Services
+                  </Button>
+                </div>
+              </div>
+
+              {/* RIGHT IMAGE - ENHANCED */}
+              <div className="order-1 lg:order-2 relative">
+                <div className="relative" style={{ height: "380px" }}>
+                  <div className="relative h-full w-full flex items-center justify-center">
+                    <img
+                      src="/image/design-removebg-preview.png"
+                      alt="UI UX Design"
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      {/* ================= SERVICES ================= */}
-      <section className="py-24 bg-[#12141C]">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-14 text-gradient">
-            Our Product Design Capabilities
-          </h2>
+          <Divider />
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: Package,
-                title: "Product Discovery",
-                desc: "Market research, competitor analysis and idea validation."
-              },
-              {
-                icon: Users,
-                title: "User Research",
-                desc: "Understanding real user problems through interviews and testing."
-              },
-              {
-                icon: Layers,
-                title: "Wireframing & Prototyping",
-                desc: "Low & high-fidelity prototypes to validate ideas quickly."
-              },
-              {
-                icon: PenTool,
-                title: "Visual Product Design",
-                desc: "Modern, brand-driven UI aligned with business goals."
-              },
-              {
-                icon: BarChart3,
-                title: "Product Strategy",
-                desc: "Defining MVP, roadmap and growth-focused design decisions."
-              },
-              {
-                icon: Rocket,
-                title: "Launch & Scale Support",
-                desc: "Design systems and iterations for long-term scalability."
-              }
-            ].map((item, i) => (
-              <div
-                key={i}
-                className="bg-white/5 border border-white/10 rounded-xl p-8"
-              >
-                <item.icon className="text-crypto-purple mb-4" />
-                <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-                <p className="text-gray-400 text-sm">{item.desc}</p>
+          {/* ================= ENHANCED UI/UX SERVICES SECTION ================= */}
+          <section id="uiux-services" className="py-16 md:py-24">
+            <div className="container mx-auto px-4">
+              <div className="text-center max-w-3xl mx-auto mb-16">
+                <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
+                  Comprehensive{" "}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-crypto-purple to-blue-400">
+                    UI/UX Services
+                  </span>
+                </h2>
+                <p className="text-gray-400 text-lg">
+                  From research to implementation, we cover every aspect of the
+                  design process to deliver exceptional user experiences.
+                </p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* ================= PROCESS ================= */}
-      <section className="py-24 bg-black">
-        <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-14 items-center">
-          <img
-            src="https://images.unsplash.com/photo-1581091870627-3b4c51c4c9d4?auto=format&fit=crop&w=900"
-            alt="Product Strategy"
-            className="rounded-2xl shadow-2xl"
-          />
-
-          <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Our Product-First Design Process
-            </h2>
-            <p className="text-gray-300 mb-4">
-              We follow a structured yet flexible product design approach
-              ensuring faster validation, reduced risks and better outcomes.
-            </p>
-
-            <ul className="space-y-3">
-              {[
-                "Idea & requirement discovery",
-                "User research & problem validation",
-                "Wireframes and rapid prototyping",
-                "Visual design & usability testing",
-                "Handoff to development & launch support"
-              ].map((step, i) => (
-                <li key={i} className="flex gap-3">
-                  <CheckCircle className="text-crypto-purple mt-1" />
-                  <span className="text-gray-300 text-sm">{step}</span>
-                </li>
-              ))}
-            </ul>
-
-            <Button
-              onClick={() => openModal("Product Design Enquiry")}
-              className="mt-8 bg-crypto-purple px-8 py-6"
-            >
-              Start Your Product Journey
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= WHY COXFUTURE ================= */}
-      <section className="py-24 bg-[#12141C]">
-        <div className="container mx-auto px-4 max-w-5xl">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-14">
-            Why Choose CoxFuture for Product Design?
-          </h2>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {[
-              "Product-thinking mindset, not just visuals",
-              "Startup-friendly MVP approach",
-              "Strong UX + business alignment",
-              "Scalable and future-ready designs",
-              "Transparent communication & agile workflow",
-              "Dedicated design experts & post-launch support"
-            ].map((item, i) => (
-              <div
-                key={i}
-                className="flex gap-3 bg-white/5 border border-white/10 rounded-xl p-6"
-              >
-                <CheckCircle className="text-crypto-purple mt-1" />
-                <p className="text-gray-300 text-sm">{item}</p>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                {uiuxServices.map((service, index) => (
+                  <ServiceCard
+                    key={index}
+                    {...service}
+                    delay={index * 100}
+                  />
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+            </div>
+          </section>
 
-      {/* ================= FINAL CTA ================= */}
-      <section className="py-24 bg-gradient-hero text-center">
-        <h2 className="text-3xl md:text-4xl font-bold mb-6">
-          Ready to Build a Product Users Love?
-        </h2>
-        <p className="text-gray-300 mb-8 max-w-xl mx-auto">
-          From concept to launch — CoxFuture helps you design
-          products that succeed in the real world.
-        </p>
-        <Button
-          size="lg"
-          onClick={() => openModal("Product Design Enquiry")}
-          className="bg-crypto-purple px-10 py-6"
-        >
-          Get Started with Product Design
-        </Button>
-      </section>
+          <Divider />
+
+          {/* ================= PRODUCT DESIGN SERVICES SECTION ================= */}
+          <section id="product-design" className="py-16 md:py-24 bg-gradient-to-b from-transparent to-black/20">
+            <div className="container mx-auto px-4">
+              <div className="text-center max-w-3xl mx-auto mb-16">
+                <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
+                  End-to-End{" "}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-crypto-purple to-blue-400">
+                    Product Design
+                  </span>
+                </h2>
+                <p className="text-gray-400 text-lg">
+                  Transform your idea into a market-ready product with our comprehensive
+                  product design services—from discovery to launch.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                {productDesignServices.map((service, index) => (
+                  <ServiceCard
+                    key={index}
+                    {...service}
+                    delay={index * 100 + 200}
+                  />
+                ))}
+              </div>
+
+              <div className="mt-12 text-center">
+                <Button
+                  onClick={() => openModal("Product Design Consultation")}
+                  className="bg-gradient-to-r from-purple-600 to-crypto-purple hover:from-purple-700 hover:to-crypto-purple/90 px-8 py-6 rounded-xl"
+                >
+                  Start Your Product Journey
+                  <Rocket className="ml-2 h-5 w-5" />
+                </Button>
+              </div>
+            </div>
+          </section>
+
+          <Divider />
+
+          {/* ================= BENEFITS SECTION ================= */}
+          <section className="py-16 md:py-24">
+            <div className="container mx-auto px-4">
+              <div className="grid lg:grid-cols-2 gap-14 items-center">
+                <div className="relative">
+                  <div className="absolute -inset-4 bg-gradient-to-r from-crypto-purple/20 to-transparent rounded-3xl blur-2xl"></div>
+                  <img
+                    src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80"
+                    alt="UX Research & Testing"
+                    className="relative rounded-2xl shadow-2xl border border-white/10"
+                  />
+
+                  {/* STATS OVERLAY */}
+                  <div className="absolute -bottom-6 -right-6 bg-gradient-to-br from-black/90 to-purple-950/90 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-2xl w-64">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <span className="text-gray-400 text-sm">Conversion Rate</span>
+                        <span className="text-green-400 font-bold">+47%</span>
+                      </div>
+                      <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div className="h-full bg-gradient-to-r from-green-500 to-emerald-400 w-3/4"></div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-gray-400 text-sm">User Satisfaction</span>
+                        <span className="text-blue-400 font-bold">94%</span>
+                      </div>
+                      <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 w-[94%]"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
+                    Research-Driven &{" "}
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-crypto-purple to-blue-400">
+                      Result-Focused
+                    </span>
+                  </h2>
+                  <p className="text-gray-300 mb-6 text-lg">
+                    Great design solves real problems. We combine user research,
+                    data analysis, and creative execution to build experiences
+                    that drive business results and product success.
+                  </p>
+
+                  <div className="space-y-6 mb-8">
+                    {benefits.map((benefit, index) => (
+                      <IconBox key={index} {...benefit} />
+                    ))}
+                  </div>
+
+                  <Button
+                    onClick={() => openModal("Research-Driven Design")}
+                    className="bg-gradient-to-r from-crypto-purple to-blue-600 hover:from-crypto-purple/90 hover:to-blue-600/90 px-8 py-6 rounded-xl"
+                  >
+                    Get Your UX Audit
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <Divider />
+
+          {/* ================= PRODUCT PROCESS SECTION ================= */}
+          <section className="py-16 md:py-24 bg-gradient-to-b from-transparent to-black/30">
+            <div className="container mx-auto px-4">
+              <div className="grid lg:grid-cols-2 gap-14 items-center">
+                <div>
+                  <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
+                    Our{" "}
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-crypto-purple to-blue-400">
+                      Product Design Process
+                    </span>
+                  </h2>
+                  <p className="text-gray-300 mb-6 text-lg">
+                    We follow a structured yet flexible product design approach
+                    ensuring faster validation, reduced risks and better outcomes.
+                  </p>
+
+                  <div className="space-y-6 mb-8">
+                    {[
+                      {
+                        title: "Idea & Requirement Discovery",
+                        description: "Deep dive into your business goals and user needs"
+                      },
+                      {
+                        title: "User Research & Validation",
+                        description: "Validate problems through interviews and testing"
+                      },
+                      {
+                        title: "Wireframes & Rapid Prototyping",
+                        description: "Quick iterations to test concepts before development"
+                      },
+                      {
+                        title: "Visual Design & Usability Testing",
+                        description: "Polished interfaces tested with real users"
+                      },
+                      {
+                        title: "Development Handoff & Launch",
+                        description: "Smooth transition to development with ongoing support"
+                      }
+                    ].map((step, index) => (
+                      <div key={index} className="flex items-start gap-4">
+                        <div className="flex-shrink-0 mt-1">
+                          <div className="h-8 w-8 rounded-full bg-gradient-to-r from-crypto-purple/20 to-blue-500/10 flex items-center justify-center">
+                            <span className="text-sm font-bold text-crypto-purple">{index + 1}</span>
+                          </div>
+                        </div>
+                        <div>
+                          <h4 className="text-white font-semibold mb-1">{step.title}</h4>
+                          <p className="text-gray-400 text-sm">{step.description}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="relative">
+                  <div className="absolute -inset-4 bg-gradient-to-l from-blue-500/10 to-transparent rounded-3xl blur-2xl"></div>
+                  <img
+                    src="/image/process.jpg"
+                    alt="Product Strategy"
+                    className="relative rounded-2xl shadow-2xl border border-white/10"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <Divider />
+
+          {/* ================= ENHANCED WHY CHOOSE US ================= */}
+          <section className="py-16 md:py-24">
+            <div className="container mx-auto px-4 max-w-6xl">
+              <div className="text-center mb-16">
+                <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
+                  Why{" "}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-crypto-purple to-blue-400">
+                    CoxFuture
+                  </span>{" "}
+                  Stands Out
+                </h2>
+                <p className="text-gray-400 max-w-2xl mx-auto">
+                  We don't just design interfaces—we create experiences that
+                  resonate with users and deliver measurable business value.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                {whyChooseUs.map((item, i) => (
+                  <div
+                    key={i}
+                    className="flex gap-4 bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm border border-white/10 rounded-xl p-6 hover:border-crypto-purple/30 transition-colors group"
+                  >
+                    <CheckCircle className="text-crypto-purple flex-shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+                    <p className="text-gray-300 group-hover:text-white transition-colors">{item}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <Divider />
+
+          {/* ================= ENHANCED FINAL CTA ================= */}
+          <section className="py-16 md:py-24 text-center relative">
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+            <div className="container mx-auto px-4 relative z-10">
+              <div className="max-w-3xl mx-auto bg-gradient-to-br from-white/5 to-transparent backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-12 shadow-2xl">
+                <div className="inline-flex p-3 rounded-full bg-gradient-to-r from-crypto-purple/20 to-blue-500/10 border border-crypto-purple/30 mb-6">
+                  <Sparkles className="h-6 w-6 text-crypto-purple" />
+                </div>
+
+                <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
+                  Ready to Transform Your{" "}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-crypto-purple via-purple-400 to-blue-400">
+                    Digital Experience?
+                  </span>
+                </h2>
+
+                <p className="text-gray-300 mb-8 max-w-xl mx-auto text-lg">
+                  Let's collaborate to create a UI/UX that delights your users
+                  and accelerates your business growth.
+                </p>
+
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <Button
+                    size="lg"
+                    onClick={() => openModal("Start UI/UX Project")}
+                    className="bg-gradient-to-r from-crypto-purple to-blue-600 hover:from-crypto-purple/90 hover:to-blue-600/90 px-10 py-7 rounded-xl text-lg shadow-lg shadow-crypto-purple/30"
+                  >
+                    Start Your Project Today
+                    <ArrowRight className="ml-3 h-5 w-5" />
+                  </Button>
+
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="border-white/30 bg-transparent hover:bg-white/5 px-10 py-7 rounded-xl text-lg"
+                    onClick={() => openModal("Product Design Consultation")}
+                  >
+                    <Package className="mr-3 h-5 w-5" />
+                    Start Product Design
+                  </Button>
+                </div>
+
+                <p className="text-gray-500 text-sm mt-8">
+                  Get a free design concept within 48 hours
+                </p>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
 
       {/* ================= MODAL ================= */}
       <AnimatePresence>
@@ -258,4 +603,4 @@ const ProductDesign = () => {
   );
 };
 
-export default ProductDesign;
+export default UiUx;

@@ -25,9 +25,21 @@ const AndroidAppDevelopment = () => {
   const [openEnquiry, setOpenEnquiry] = useState(false);
 
   return (
+
     <>
+
+    <div className="relative w-full min-h-screen">
+      <div className="fixed inset-0 -z-10 bg-current bg-cover" 
+      style={{ 
+        backgroundImage: 'url("/image/And-bg.jpg")'
+      }}>
+        <div className="fixed inset-0 -z-10 bg-black/70">
+      </div>
+      
+      </div>
+
       {/* ================= HERO ================= */}
-      <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-[#0f172a] via-black to-[#0b1220]">
+      <section className="relative min-h-screen flex items-center overflow-hidden bg-transparent">
         <div className="absolute inset-0 -z-10">
           <div className="absolute top-32 left-1/4 w-[520px] h-[520px] bg-green-500/10 blur-[120px] rounded-full" />
           <div className="absolute bottom-20 right-1/4 w-[420px] h-[420px] bg-crypto-purple/15 blur-[100px] rounded-full" />
@@ -70,13 +82,13 @@ const AndroidAppDevelopment = () => {
 
           {/* RIGHT */}
           <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7 }}>
-            <img src="/images/android/hero.jpg" alt="Android App Development" className="rounded-3xl shadow-2xl border border-white/10" />
+            <img src="/image/And-1.png" alt="Android App Development" />
           </motion.div>
         </div>
       </section>
 
       {/* ================= USE CASES ================= */}
-      <section className="py-24 bg-black">
+      <section className="py-24 bg-transparent">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 text-white">
             Android Apps We Build
@@ -95,7 +107,7 @@ const AndroidAppDevelopment = () => {
       </section>
 
       {/* ================= FEATURES ================= */}
-      <section className="py-24 bg-[#12141C]">
+      <section className="py-24 bg-transparent">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 text-gradient">
             What Makes Our Android Apps Stand Out
@@ -114,9 +126,13 @@ const AndroidAppDevelopment = () => {
       </section>
 
       {/* ================= PROCESS ================= */}
-      <section className="py-24 bg-black">
-        <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-16 items-center">
-          <img src="/images/android/process.jpg" className="rounded-3xl shadow-xl" />
+      <section className="py-24 bg-transparent">
+        <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-16 items-center ">
+          <div className="h-[400px] overflow-hidden rounded-3xl">
+            <img src="/image/Android-2.png" className="rounded-3xl shadow-xl" />
+
+          </div>
+          
           <div>
             <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
               Our Android Development Approach
@@ -155,6 +171,10 @@ const AndroidAppDevelopment = () => {
           <EnquiryModal open="Android App Development" onOpenChange={() => setOpenEnquiry(false)} />
         )}
       </AnimatePresence>
+
+
+    </div>
+      
     </>
   );
 };

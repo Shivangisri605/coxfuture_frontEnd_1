@@ -70,9 +70,13 @@ useEffect(() => {
             alt="CoxFuture Logo"
             className="w-10 h-10"
           /> */}
-          <h1 className="text-2xl font-bold text-white">
-            Cox<span className="text-crypto-purple">Future</span>
-          </h1>
+            {/* Cox<span className="text-crypto-purple">Future</span> */}
+            
+            <img
+                      src="/image/logo.png"
+                      alt="logo"
+                    className="h-14 w-auto object-contain"
+                    />
 
 
         </Link>

@@ -27,8 +27,18 @@ const MobileAppDevelopment = () => {
 
   return (
     <>
+
+    <div className="relative w-full min-h-screen">
+      <div className="fixed inset-0 -z-10 bg-cover bg-center"
+      style={{
+      backgroundImage: 'url("/image/App-bg.jpg")'
+    }}>
+      <div className="fixed inset-0 -z-10 bg-black/70"></div>
+      </div>
+      
+
       {/* ================= HERO ================= */}
-      <section className="relative min-h-screen bg-gradient-hero flex items-center overflow-hidden">
+      <section className="relative min-h-screen bg-transparent flex items-center overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute top-24 left-10 w-96 h-96 bg-crypto-purple/30 blur-3xl rounded-full animate-pulse" />
           <div className="absolute bottom-10 right-10 w-96 h-96 bg-indigo-500/20 blur-3xl rounded-full animate-pulse delay-1000" />
@@ -84,17 +94,20 @@ const MobileAppDevelopment = () => {
           {/* RIGHT */}
           <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.2 }}>
             <img
-              src="/images/mobile/hero.jpg"
+              src="/image/Mobapp-1.png"
               alt="Mobile App Development"
-              className="rounded-3xl shadow-2xl border border-white/10 w-full h-[460px] object-cover"
+              // className="rounded-3xl shadow-2xl border border-white/10 w-full h-[460px] object-cover"
             />
           </motion.div>
         </div>
       </section>
 
       {/* ================= WHY US ================= */}
-      <section className="py-24 bg-[#12141C]">
+      <section className="py-24 bg-transparent">
         <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-14 items-center">
+          <div className="h-[400px] overflow-hidden rounded-2xl">
+            <img src="/image/Mobapp-2.png" className="rounded-2xl shadow-2xl w-full" />
+          </div>
           <div>
             <h2 className="text-3xl md:text-4xl font-bold mb-6 text-gradient">
               Why Invest in Mobile App Development?
@@ -125,12 +138,12 @@ const MobileAppDevelopment = () => {
             </div>
           </div>
 
-          <img src="/images/mobile/about.jpg" className="rounded-2xl shadow-2xl w-full" />
+          
         </div>
       </section>
 
       {/* ================= SERVICES ================= */}
-      <section className="py-24 bg-black">
+      <section className="py-24 bg-transparent">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-16">
             Mobile App Solutions We Offer
@@ -153,7 +166,7 @@ const MobileAppDevelopment = () => {
       </section>
 
       {/* ================= INDUSTRIES ================= */}
-      <section className="py-24 bg-[#12141C]">
+      <section className="py-24 bg-transparent">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 text-gradient">
             Industries We Serve
@@ -193,6 +206,10 @@ const MobileAppDevelopment = () => {
           <EnquiryModal open="Mobile App Development" onOpenChange={() => setOpenEnquiry(false)} />
         )}
       </AnimatePresence>
+
+
+    </div>
+      
     </>
   );
 };

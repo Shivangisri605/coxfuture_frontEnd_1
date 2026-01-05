@@ -17,16 +17,21 @@ const Footer = () => {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-8">
           <div className="lg:col-span-2">
-            <div className="container mx-auto px-4 flex items-center relative">
+            <div className="container mx-auto px-0 flex items-center relative">
               {/* <img
                 src="/coxfuture.jpeg"
                 alt="CoxFuture Logo"
                 className="w-10 h-10 mb-4"
               /> */}
-              <h2 className="text-2xl font-bold text-white mb-4">
+              {/* <h2 className="text-2xl font-bold text-white mb-4">
         
                 Cox<span className="text-crypto-purple">Future</span>
-              </h2>
+              </h2> */}
+              <img
+                      src="/image/logo.png"
+                      alt="logo"
+                    className="h-14 w-auto object-contain"
+                    />
             </div>  
             <p className="text-gray-400 mb-6 max-w-xs">
               Coxfuture provides end-to-end IT services including custom software development, web applications, and mobile solutions. We combine technical expertise with innovative thinking to build robust, scalable, and efficient digital products tailored to business needs.            </p>

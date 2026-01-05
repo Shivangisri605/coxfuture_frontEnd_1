@@ -64,7 +64,7 @@ export default function Hero() {
               className="inline-flex items-center gap-2 px-4 py-1 mb-6 rounded-full
                          border border-white/10 bg-white/5 backdrop-blur text-sm text-gray-300"
             >
-              🚀 Trusted Software Development Company
+               Trusted Software Development Company
             </motion.div>
 
             {/* HEADING */}

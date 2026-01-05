@@ -23,8 +23,17 @@ const SaaSDevelopment = () => {
 
   return (
     <>
+    <div className="relative w-full min-h-screen">
+      <div className="fixed inset-0 -z-10 bg-cover bg-center bg-[#1E293B]"
+      style={{
+        backgroundImage: 'url("/image/saas-bg.avif")',
+      }}
+      >
+        <div className="fixed inset-0 -z-10 bg-black/90"></div>
+      </div>
+
       {/* ================= HERO ================= */}
-      <section className="relative min-h-screen bg-gradient-to-br from-[#1E293B] via-[#0F172A] to-[#1E293B] flex items-center overflow-hidden">
+      <section className="relative min-h-screen bg-transparent flex items-center overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <div className="absolute top-20 left-16 w-96 h-96 bg-rose-500/20 blur-3xl rounded-full animate-pulse" />
           <div className="absolute bottom-20 right-10 w-96 h-96 bg-cyan-500/10 blur-3xl rounded-full animate-pulse delay-1000" />
@@ -66,17 +75,20 @@ const SaaSDevelopment = () => {
           {/* RIGHT */}
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.2 }}>
             <img
-              src="/images/saas/hero.jpg"
+              src="/image/saas1.png"
               alt="SaaS Development"
-              className="rounded-3xl shadow-2xl border border-white/10 w-full h-[440px] object-cover"
+              // className="rounded-3xl shadow-2xl border border-white/10 w-full h-[440px] object-cover"
             />
           </motion.div>
         </div>
       </section>
 
       {/* ================= WHY US ================= */}
-      <section className="py-24 bg-[#0F172A]">
+      <section className="py-24 bg-transparent">
         <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-14 items-center">
+          <div>
+            <img src="/image/saas-2.jpeg" alt="SaaS Benefits" className="rounded-2xl shadow-2xl w-full" />
+          </div>
           <div>
             <h2 className="text-3xl md:text-4xl font-bold mb-6 text-gradient">
               Why Choose Our SaaS Development Services?
@@ -104,14 +116,12 @@ const SaaSDevelopment = () => {
             </div>
           </div>
 
-          <div>
-            <img src="/images/saas/about.jpg" alt="SaaS Benefits" className="rounded-2xl shadow-2xl w-full" />
-          </div>
+          
         </div>
       </section>
 
       {/* ================= FEATURES ================= */}
-      <section className="py-24 bg-[#12141C]">
+      <section className="py-24 bg-transparent">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 text-white">
             Key SaaS Features We Deliver
@@ -137,9 +147,8 @@ const SaaSDevelopment = () => {
       </section>
 
       {/* ================= PROCESS ================= */}
-      <section className="py-24 bg-black">
+      <section className="py-24 bg-transparent">
         <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-14 items-center">
-          <img src="/images/saas/process.jpg" alt="SaaS Process" className="rounded-2xl shadow-2xl w-full" />
 
           <div>
             <h2 className="text-3xl md:text-4xl font-bold mb-6 text-gradient">
@@ -159,11 +168,14 @@ const SaaSDevelopment = () => {
               </div>
             ))}
           </div>
+          <div>
+            <img src="/image/saas-3.jpg" alt="SaaS Process" className="rounded-2xl shadow-2xl w-full" />
+          </div>
         </div>
       </section>
 
       {/* ================= CTA ================= */}
-      <section className="py-24 bg-gradient-to-br from-[#1E293B] via-[#0F172A] to-[#1E293B] text-center">
+      <section className="py-24 bg-transparent text-center">
         <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
           Ready to Build Your SaaS Product?
         </h2>
@@ -183,6 +195,9 @@ const SaaSDevelopment = () => {
           <EnquiryModal open="SaaS Development" onOpenChange={() => setOpenEnquiry(false)} />
         )}
       </AnimatePresence>
+
+    </div>
+      
     </>
   );
 };
